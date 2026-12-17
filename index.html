@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WINDBORNE UC | PUBG MOBILE</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#11151d;color:#fff;
+ font-family:Arial,sans-serif;padding-bottom:100px
+}
+header{
+ padding:25px 20px;background:#303541;
+ border-bottom:1px solid #555;
+}
+header h1{margin:0;font-size:25px;letter-spacing:2px}
+header p{margin:7px 0 0;color:#c5c8d0}
+.notice{
+ margin:20px;padding:20px;border-radius:22px;
+ background:linear-gradient(120deg,#75235e,#a02c7d);
+ box-shadow:0 10px 30px #a02c7d44;
+ line-height:1.5
+}
+.tabs{
+ display:flex;gap:8px;padding:0 15px;
+ overflow-x:auto
+}
+.tab{
+ border:1px solid #656b78;border-radius:13px;
+ background:#343b49;color:white;
+ padding:12px 16px;white-space:nowrap
+}
+.tab.active{background:#10141c;border-color:#b54c9c}
+h2{font-size:21px;margin:25px 20px 15px}
+.products{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;padding:0 15px
+}
+.product{
+ background:linear-gradient(145deg,#505663,#303641);
+ border:1px solid #626875;border-radius:18px;
+ padding:14px;min-width:0
+}
+.picture{
+ height:105px;display:flex;align-items:center;
+ justify-content:center;font-size:55px
+}
+.product h3{font-size:16px;min-height:38px;margin:8px 0}
+.price{font-weight:bold;font-size:18px;margin:10px 0}
+.buy{
+ width:100%;padding:12px;border:0;border-radius:12px;
+ background:#a12c7e;color:white;font-size:15px
+}
+.bottom{
+ position:fixed;bottom:10px;left:12px;right:12px;
+ display:flex;justify-content:space-around;
+ background:#454b57ee;border:1px solid #737987;
+ border-radius:20px;padding:12px 4px;
+ backdrop-filter:blur(15px)
+}
+.bottom button{
+ background:none;border:0;color:white;
+ font-size:12px;padding:8px 5px
+}
+.bottom button.active{background:#11151d;border-radius:13px}
+.cart{
+ position:fixed;bottom:88px;left:15px;right:15px;
+ background:#a12c7e;color:white;border:0;
+ border-radius:14px;padding:15px;font-size:16px;
+ display:none
+}
+.empty{padding:25px;text-align:center;color:#bbb}
+</style>
+</head>
+<body>
+
+<header>
+<h1>⚡ WINDBORNE UC</h1>
+<p>PUBG MOBILE STORE</p>
+</header>
+
+<div class="notice">
+<b>Добро пожаловать!</b><br>
+Выбирай товары PUBG Mobile и добавляй их в корзину.
+</div>
+
+<div class="tabs">
+<button class="tab active" onclick="show('uc',this)">UC</button>
+<button class="tab" onclick="show('pp',this)">ПП</button>
+<button class="tab" onclick="show('skins',this)">Скины</button>
+<button class="tab" onclick="show('subs',this)">Подписки</button>
+</div>
+
+<h2 id="heading">Пополнение UC</h2>
+<div class="products" id="products"></div>
+
+<button class="cart" id="cart" onclick="checkout()">
+Оформить заказ · <span id="count">0</span>
+</button>
+
+<div class="bottom">
+<button class="active" onclick="show('uc',null,this)">💎<br>UC</button>
+<button onclick="show('pp',null,this)">🐔<br>ПП</button>
+<button onclick="show('skins',null,this)">🚘<br>Скины</button>
+<button onclick="show('subs',null,this)">👑<br>Подписки</button>
+</div>
+
+<script>
+const tg=window.Telegram.WebApp;
+if(tg){tg.ready();tg.expand()}
+
+const data={
+uc:{
+title:"Пополнение UC",
+items:[
+["60 UC",83,"💎"],["120 UC",169,"💎"],
+["180 UC",254,"💎"],["240 UC",337,"💎"],
+["325 UC",443,"💎"],["385 UC",528,"💎"],
+["660 UC",850,"💎"],["1800 UC",2100,"💎"],
+["3850 UC",4200,"💎"]
+]},
+pp:{
+title:"Популярность",
+items:[
+["Популярность",100,"🐔"],
+["Популярность x2",200,"❤️"],
+["Билеты для дома",300,"🎟️"]
+]},
+skins:{
+title:"Скины и автомобили",
+items:[
+["Костюм Мира",3900,"👗"],
+["Dacia Зимородок",11500,"🚙"],
+["Dacia Золотое мерцание",39500,"🏎️"],
+["УАЗ Снежный кварц",11500,"🚘"],
+["УАЗ Призма",39500,"🚗"],
+["Mirado Тёмная зелень",11500,"🏎️"]
+]},
+subs:{
+title:"Подписки",
+items:[
+["Prime 1 месяц",110,"👑"],
+["Prime 6 месяцев",600,"👑"],
+["Prime 12 месяцев",1200,"👑"]
+]}
+};
+
+let selected=[];
+let current="uc";
+
+function show(category,tab,bottom){
+ current=category;
+ document.getElementById("heading").textContent=data[category].title;
+ document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+ document.querySelectorAll(".bottom button").forEach(x=>x.classList.remove("active"));
+ if(tab)tab.classList.add("active");
+ if(bottom)bottom.classList.add("active");
+ render();
+}
+
+function render(){
+ const list=document.getElementById("products");
+ list.innerHTML="";
+ data[current].items.forEach((item,index)=>{
+ const card=document.createElement("div");
+ card.className="product";
+ card.innerHTML=`
+ <div class="picture">${item[2]}</div>
+ <h3>${item[0]}</h3>
+ <div class="price">${item[1]} ₽</div>
+ <button class="buy">Добавить</button>`;
+ card.querySelector("button").onclick=()=>{
+ selected.push({name:item[0],price:item[1]});
+ updateCart();
+ };
+ list.appendChild(card);
+ });
+}
+
+function updateCart(){
+ document.getElementById("count").textContent=selected.length;
+ document.getElementById("cart").style.display=selected.length?"block":"none";
+}
+
+function checkout(){
+ if(!selected.length)return;
+ const total=selected.reduce((sum,x)=>sum+x.price,0);
+ const order={
+  items:selected,
+  total:total,
+  date:new Date().toISOString()
+ };
+ if(tg && tg.sendData){
+  tg.sendData(JSON.stringify(order));
+ }else{
+  alert("Корзина: "+selected.map(x=>x.name).join(", ")+
+  "\nИтого: "+total+" ₽\n\nДемонстрационный режим. Подключение заказов настроим следующим шагом.");
+ }
+}
+render();
+</script>
+</body>
+</html>

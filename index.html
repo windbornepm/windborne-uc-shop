@@ -362,22 +362,44 @@ function drawCart(){
 }
 
 function checkout(){
- if(!selected.length)return;
- const total=selected.reduce((s,x)=>s+x.price,0);
- const order={
-  items:selected,
-  total:total,
-  date:new Date().toISOString()
- };
- if(tg && tg.sendData){
-  tg.sendData(JSON.stringify(order));
-  closeCart();
- }else{
-  alert("Демонстрационный режим.\n\nЗаказ: "+
-  selected.map(x=>x.name).join(", ")+
-  "\nИтого: "+total+" ₽\n\nПодключение обработки заказов настроим следующим этапом.");
+ function checkout(){
+  if(!selected.length){
+    alert("Корзина пуста!");
+    return;
+  }
+
+  const uid=prompt("Введите ваш игровой UID PUBG Mobile:");
+  if(uid===null) return;
+
+  if(!uid.trim()){
+    alert("Введите UID!");
+    return;
+  }
+
+  const total=selected.reduce((s,x)=>s+x.price,0);
+
+  const order={
+    uid:uid.trim(),
+    items:selected,
+    total:total,
+    date:new Date().toISOString()
+  };
+
+  const app=window.Telegram?.WebApp;
+
+  if(app && app.initData && app.sendData){
+    app.sendData(JSON.stringify(order));
+    closeCart();
+  }else{
+    alert(
+      "ЗАКАЗ СОЗДАН!\n\n"+
+      "UID: "+order.uid+"\n"+
+      "Товары: "+selected.map(x=>x.name).join(", ")+
+      "\nИтого: "+total+" ₽\n\n"+
+      "Для отправки заказа откройте магазин через Telegram."
+    );
+  }
  }
-}
 
 render();
 </script>

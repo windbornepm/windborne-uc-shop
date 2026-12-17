@@ -1,160 +1,298 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100d19">
 <title>WINDBORNE UC | PUBG MOBILE</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#11151d;color:#fff;
- font-family:Arial,sans-serif;padding-bottom:100px
+ margin:0;background:#100d19;color:#fff;
+ font-family:Arial,sans-serif;padding-bottom:110px
 }
 header{
- padding:25px 20px;background:#303541;
- border-bottom:1px solid #555;
+ padding:23px 18px 18px;
+ background:linear-gradient(120deg,#24152f,#151321);
+ border-bottom:1px solid #493453
 }
-header h1{margin:0;font-size:25px;letter-spacing:2px}
-header p{margin:7px 0 0;color:#c5c8d0}
-.notice{
- margin:20px;padding:20px;border-radius:22px;
- background:linear-gradient(120deg,#75235e,#a02c7d);
- box-shadow:0 10px 30px #a02c7d44;
- line-height:1.5
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+.logo span{color:#d58cff}
+header p{color:#aaa1b5;font-size:12px;letter-spacing:3px}
+.hero{
+ margin:18px 15px;padding:24px 20px;
+ min-height:180px;border-radius:22px;
+ background:linear-gradient(120deg,#56256f,#241832 75%);
+ border:1px solid #9857a9;
+ position:relative;overflow:hidden
+}
+.hero h2{font-size:25px;margin:0 0 10px;max-width:230px}
+.hero p{font-size:13px;color:#e4d6eb;line-height:1.5;max-width:220px}
+.hero .orb{
+ position:absolute;width:135px;height:135px;
+ right:-20px;top:20px;border-radius:50%;
+ background:radial-gradient(circle,#e6b9ff,#9a40bd 45%,transparent 72%);
+ opacity:.85
+}
+.hero .diamond{
+ position:absolute;right:23px;top:42px;
+ font-size:66px;filter:drop-shadow(0 5px 15px #e6aaff)
+}
+.hero .tag{
+ display:inline-block;padding:8px 13px;
+ background:#ffffff20;border-radius:30px;
+ font-size:11px;letter-spacing:1px
+}
+.section-title{
+ margin:25px 18px 14px;font-size:20px
 }
 .tabs{
  display:flex;gap:8px;padding:0 15px;
- overflow-x:auto
+ overflow-x:auto;scrollbar-width:none
 }
 .tab{
- border:1px solid #656b78;border-radius:13px;
- background:#343b49;color:white;
- padding:12px 16px;white-space:nowrap
+ flex-shrink:0;padding:12px 16px;
+ border:1px solid #493653;border-radius:13px;
+ background:#211b2c;color:#c9b9d1;font-size:13px
 }
-.tab.active{background:#10141c;border-color:#b54c9c}
-h2{font-size:21px;margin:25px 20px 15px}
+.tab.active{
+ background:linear-gradient(120deg,#9a42bb,#66318c);
+ color:white;border-color:#ce91e5
+}
+.search{padding:18px 15px 0}
+.search input{
+ width:100%;padding:15px 17px;
+ border:1px solid #46334f;border-radius:13px;
+ background:#211b2b;color:white;font-size:15px;
+ outline:none
+}
 .products{
  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
- gap:12px;padding:0 15px
+ gap:12px;padding:0 14px
 }
 .product{
- background:linear-gradient(145deg,#505663,#303641);
- border:1px solid #626875;border-radius:18px;
- padding:14px;min-width:0
+ overflow:hidden;min-width:0;
+ background:linear-gradient(145deg,#292234,#191623);
+ border:1px solid #493a53;border-radius:18px;
 }
 .picture{
- height:105px;display:flex;align-items:center;
- justify-content:center;font-size:55px
+ height:125px;display:flex;align-items:center;
+ justify-content:center;overflow:hidden;
+ background:radial-gradient(ellipse at center,#54316c,#251c34 65%,#191623);
 }
-.product h3{font-size:16px;min-height:38px;margin:8px 0}
-.price{font-weight:bold;font-size:18px;margin:10px 0}
+.picture svg{width:100%;height:100%}
+.product-info{padding:12px}
+.product h3{font-size:14px;min-height:34px;margin:2px 0 9px}
+.price{font-weight:bold;font-size:18px;color:#e5b5ff;margin:8px 0 12px}
 .buy{
- width:100%;padding:12px;border:0;border-radius:12px;
- background:#a12c7e;color:white;font-size:15px
+ width:100%;padding:12px 5px;border:0;border-radius:11px;
+ background:linear-gradient(120deg,#a84bc9,#7734a0);
+ color:white;font-size:13px;font-weight:bold
 }
+.buy:active{transform:scale(.97)}
+.empty{grid-column:1/-1;text-align:center;padding:35px;color:#aaa}
 .bottom{
- position:fixed;bottom:10px;left:12px;right:12px;
+ position:fixed;bottom:9px;left:12px;right:12px;
  display:flex;justify-content:space-around;
- background:#454b57ee;border:1px solid #737987;
- border-radius:20px;padding:12px 4px;
- backdrop-filter:blur(15px)
+ background:#292333ed;border:1px solid #63506e;
+ border-radius:20px;padding:10px 3px;
+ backdrop-filter:blur(15px);z-index:5
 }
 .bottom button{
- background:none;border:0;color:white;
+ background:none;border:0;color:#c5b8ce;
  font-size:12px;padding:8px 5px
 }
-.bottom button.active{background:#11151d;border-radius:13px}
+.bottom button.active{color:#e6baff}
 .cart{
- position:fixed;bottom:88px;left:15px;right:15px;
- background:#a12c7e;color:white;border:0;
- border-radius:14px;padding:15px;font-size:16px;
- display:none
+ position:fixed;bottom:91px;left:15px;right:15px;
+ background:linear-gradient(110deg,#a84bc9,#7334a0);
+ color:white;border:0;border-radius:15px;
+ padding:16px;font-size:15px;font-weight:bold;
+ display:none;z-index:6
 }
-.empty{padding:25px;text-align:center;color:#bbb}
+.cart-panel{
+ display:none;position:fixed;inset:0;
+ background:#000b;z-index:10;
+ align-items:flex-end
+}
+.cart-panel.open{display:flex}
+.cart-content{
+ background:#211b2b;width:100%;max-height:80vh;
+ overflow:auto;padding:23px 18px;
+ border-radius:24px 24px 0 0;
+ border-top:1px solid #9a65ae
+}
+.cart-content h2{margin:0 0 20px}
+.cart-row{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;
+ padding:12px 0;border-bottom:1px solid #45364d;
+ font-size:14px
+}
+.remove{color:#ff8c9c;background:none;border:0;font-size:18px}
+.total{font-size:20px;font-weight:bold;margin:20px 0}
+.checkout{
+ width:100%;padding:16px;border:0;border-radius:13px;
+ color:white;background:linear-gradient(110deg,#a84bc9,#7334a0);
+ font-size:15px;font-weight:bold
+}
+.close{
+ float:right;background:none;border:0;color:white;font-size:24px
+}
+footer{text-align:center;color:#80758a;font-size:11px;padding:25px}
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>⚡ WINDBORNE UC</h1>
-<p>PUBG MOBILE STORE</p>
+ <div class="logo">⚡ WINDBORNE <span>UC</span></div>
+ <p>PUBG MOBILE STORE</p>
 </header>
 
-<div class="notice">
-<b>Добро пожаловать!</b><br>
-Выбирай товары PUBG Mobile и добавляй их в корзину.
-</div>
+<section class="hero">
+ <div class="orb"></div>
+ <div class="diamond">💎</div>
+ <div class="tag">PREMIUM GAME STORE</div>
+ <h2>ТВОЯ ИГРА — ТВОИ ПРАВИЛА</h2>
+ <p>UC, популярность, скины и подписки в одном месте.</p>
+</section>
+
+<h2 class="section-title">Каталог товаров</h2>
 
 <div class="tabs">
-<button class="tab active" onclick="show('uc',this)">UC</button>
-<button class="tab" onclick="show('pp',this)">ПП</button>
-<button class="tab" onclick="show('skins',this)">Скины</button>
-<button class="tab" onclick="show('subs',this)">Подписки</button>
+ <button class="tab active" onclick="show('uc',this)">💎 UC</button>
+ <button class="tab" onclick="show('pp',this)">🐔 Популярность</button>
+ <button class="tab" onclick="show('skins',this)">🚘 Скины</button>
+ <button class="tab" onclick="show('subs',this)">👑 Подписки</button>
 </div>
 
-<h2 id="heading">Пополнение UC</h2>
+<div class="search">
+ <input id="search" placeholder="⌕  Поиск товаров..." oninput="render()">
+</div>
+
+<h2 class="section-title" id="heading">Пополнение UC</h2>
 <div class="products" id="products"></div>
 
-<button class="cart" id="cart" onclick="checkout()">
-Оформить заказ · <span id="count">0</span>
+<button class="cart" id="cart" onclick="openCart()">
+ 🛒 Корзина · <span id="count">0</span> · <span id="sum">0</span> ₽
 </button>
 
-<div class="bottom">
-<button class="active" onclick="show('uc',null,this)">💎<br>UC</button>
-<button onclick="show('pp',null,this)">🐔<br>ПП</button>
-<button onclick="show('skins',null,this)">🚘<br>Скины</button>
-<button onclick="show('subs',null,this)">👑<br>Подписки</button>
+<div class="cart-panel" id="cartPanel" onclick="outsideClose(event)">
+ <div class="cart-content">
+  <button class="close" onclick="closeCart()">×</button>
+  <h2>🛒 Твоя корзина</h2>
+  <div id="cartItems"></div>
+  <div class="total">Итого: <span id="total">0</span> ₽</div>
+  <button class="checkout" onclick="checkout()">ОФОРМИТЬ ЗАКАЗ</button>
+ </div>
 </div>
 
+<div class="bottom">
+ <button class="active" onclick="show('uc',null,this)">💎<br>UC</button>
+ <button onclick="show('pp',null,this)">🐔<br>ПП</button>
+ <button onclick="show('skins',null,this)">🚘<br>Скины</button>
+ <button onclick="show('subs',null,this)">👑<br>Подписки</button>
+ <button onclick="openCart()">🛒<br>Корзина</button>
+</div>
+
+<footer>
+ WINDBORNE UC © 2026<br>
+ Игровой магазин · PUBG MOBILE
+</footer>
+
 <script>
-const tg=window.Telegram.WebApp;
+const tg=window.Telegram?.WebApp;
 if(tg){tg.ready();tg.expand()}
 
 const data={
 uc:{
 title:"Пополнение UC",
 items:[
-["60 UC",83,"💎"],["120 UC",169,"💎"],
-["180 UC",254,"💎"],["240 UC",337,"💎"],
-["325 UC",443,"💎"],["385 UC",528,"💎"],
-["660 UC",850,"💎"],["1800 UC",2100,"💎"],
-["3850 UC",4200,"💎"]
+["60 UC",83,"diamond"],["120 UC",169,"diamond"],
+["180 UC",254,"diamond"],["240 UC",337,"diamond"],
+["325 UC",443,"diamond"],["385 UC",528,"diamond"],
+["660 UC",850,"diamond"],["1800 UC",2100,"diamond"],
+["3850 UC",4200,"diamond"]
 ]},
 pp:{
 title:"Популярность",
 items:[
-["Популярность",100,"🐔"],
-["Популярность x2",200,"❤️"],
-["Билеты для дома",300,"🎟️"]
+["Популярность",100,"heart"],
+["Популярность x2",200,"heart"],
+["Билеты для дома",300,"ticket"]
 ]},
 skins:{
 title:"Скины и автомобили",
 items:[
-["Костюм Мира",3900,"👗"],
-["Dacia Зимородок",11500,"🚙"],
-["Dacia Золотое мерцание",39500,"🏎️"],
-["УАЗ Снежный кварц",11500,"🚘"],
-["УАЗ Призма",39500,"🚗"],
-["Mirado Тёмная зелень",11500,"🏎️"]
+["Костюм Мира",3900,"armor"],
+["Dacia Зимородок",11500,"car"],
+["Dacia Золотое мерцание",39500,"car"],
+["УАЗ Снежный кварц",11500,"car"],
+["УАЗ Призма",39500,"car"],
+["Mirado Тёмная зелень",11500,"car"]
 ]},
 subs:{
 title:"Подписки",
 items:[
-["Prime 1 месяц",110,"👑"],
-["Prime 6 месяцев",600,"👑"],
-["Prime 12 месяцев",1200,"👑"]
+["Prime 1 месяц",110,"crown"],
+["Prime 6 месяцев",600,"crown"],
+["Prime 12 месяцев",1200,"crown"]
 ]}
 };
 
-let selected=[];
 let current="uc";
+let selected=[];
+
+function art(type){
+const drawings={
+diamond:`
+<path d="M50 12 L83 37 L66 84 L34 84 L17 37 Z" fill="url(#g)" stroke="#f4d5ff" stroke-width="2"/>
+<path d="M17 37 H83 M50 12 L39 37 L50 84 L61 37 Z" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="2"/>
+<path d="M17 37 L50 12 L83 37" fill="#fff" fill-opacity=".15"/>`,
+heart:`
+<path d="M50 78 C25 60 8 42 23 25 C34 13 47 23 50 32 C59 15 79 16 84 34 C90 52 67 69 50 78Z" fill="url(#g)" stroke="#ffc2ef" stroke-width="2"/>
+<path d="M32 31 Q42 22 47 37" stroke="white" stroke-width="3" fill="none"/>`,
+ticket:`
+<path d="M23 20 H77 V38 Q66 48 77 58 V80 H23 V58 Q34 48 23 38Z" fill="url(#g)" stroke="#eacbff" stroke-width="2"/>
+<path d="M50 22 V78" stroke="#fff" stroke-dasharray="4 4" stroke-width="2"/>
+<path d="M34 38 H43 M34 60 H43" stroke="white" stroke-width="3"/>`,
+armor:`
+<path d="M36 17 L50 25 L64 17 L80 35 L69 46 L68 81 H32 L31 46 L20 35Z" fill="url(#g)" stroke="#edc9ff" stroke-width="2"/>
+<path d="M50 25 V81 M33 45 L50 54 L67 45" stroke="#fff" stroke-opacity=".7" stroke-width="2" fill="none"/>
+<circle cx="50" cy="43" r="5" fill="#ffe5ff"/>`,
+car:`
+<path d="M17 57 L23 42 Q26 35 36 34 H65 Q73 35 78 46 L85 57 V70 H15 V59Z" fill="url(#g)" stroke="#edc9ff" stroke-width="2"/>
+<path d="M32 37 L27 51 H73 L65 37Z" fill="#261b38" stroke="#e6c6ff" stroke-width="2"/>
+<circle cx="31" cy="69" r="8" fill="#17131e" stroke="#d7a9f3" stroke-width="3"/>
+<circle cx="70" cy="69" r="8" fill="#17131e" stroke="#d7a9f3" stroke-width="3"/>
+<path d="M17 57 H85" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>`,
+crown:`
+<path d="M16 68 L23 29 L42 47 L50 20 L60 47 L78 29 L85 68Z" fill="url(#g)" stroke="#ffdf9a" stroke-width="2"/>
+<path d="M21 75 H80" stroke="#ffe0a2" stroke-width="5" stroke-linecap="round"/>
+<circle cx="23" cy="27" r="5" fill="#fff0b0"/>
+<circle cx="50" cy="19" r="5" fill="#fff0b0"/>
+<circle cx="79" cy="27" r="5" fill="#fff0b0"/>`
+};
+return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+<stop stop-color="#f0c5ff"/><stop offset=".5" stop-color="#a44dcc"/>
+<stop offset="1" stop-color="#54236e"/>
+</linearGradient>
+</defs>
+<circle cx="50" cy="50" r="42" fill="#ffffff" opacity=".035"/>
+${drawings[type]||drawings.diamond}
+</svg>`;
+}
 
 function show(category,tab,bottom){
  current=category;
  document.getElementById("heading").textContent=data[category].title;
- document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
- document.querySelectorAll(".bottom button").forEach(x=>x.classList.remove("active"));
+ document.querySelectorAll(".tab,.bottom button").forEach(x=>x.classList.remove("active"));
  if(tab)tab.classList.add("active");
  if(bottom)bottom.classList.add("active");
  render();
@@ -163,30 +301,69 @@ function show(category,tab,bottom){
 function render(){
  const list=document.getElementById("products");
  list.innerHTML="";
+ const query=document.getElementById("search").value.toLowerCase();
+ let found=0;
  data[current].items.forEach((item,index)=>{
+ if(!item[0].toLowerCase().includes(query))return;
+ found++;
  const card=document.createElement("div");
  card.className="product";
  card.innerHTML=`
- <div class="picture">${item[2]}</div>
+ <div class="picture">${art(item[2])}</div>
+ <div class="product-info">
  <h3>${item[0]}</h3>
- <div class="price">${item[1]} ₽</div>
- <button class="buy">Добавить</button>`;
+ <div class="price">${item[1].toLocaleString("ru-RU")} ₽</div>
+ <button class="buy">+ Добавить</button>
+ </div>`;
  card.querySelector("button").onclick=()=>{
  selected.push({name:item[0],price:item[1]});
  updateCart();
  };
  list.appendChild(card);
  });
+ if(!found)list.innerHTML='<div class="empty">Ничего не найдено</div>';
 }
 
 function updateCart(){
+ const total=selected.reduce((s,x)=>s+x.price,0);
  document.getElementById("count").textContent=selected.length;
+ document.getElementById("sum").textContent=total.toLocaleString("ru-RU");
  document.getElementById("cart").style.display=selected.length?"block":"none";
+ document.getElementById("total").textContent=total.toLocaleString("ru-RU");
+}
+
+function openCart(){
+ if(!selected.length){alert("Корзина пока пуста");return}
+ document.getElementById("cartPanel").classList.add("open");
+ drawCart();
+}
+function closeCart(){
+ document.getElementById("cartPanel").classList.remove("open");
+}
+function outsideClose(e){
+ if(e.target.id==="cartPanel")closeCart();
+}
+function drawCart(){
+ const box=document.getElementById("cartItems");
+ box.innerHTML="";
+ selected.forEach((item,i)=>{
+ const row=document.createElement("div");
+ row.className="cart-row";
+ row.innerHTML=`<span>${item.name} · ${item.price} ₽</span><button class="remove">×</button>`;
+ row.querySelector("button").onclick=()=>{
+ selected.splice(i,1);
+ updateCart();
+ drawCart();
+ if(!selected.length)closeCart();
+ };
+ box.appendChild(row);
+ });
+ updateCart();
 }
 
 function checkout(){
  if(!selected.length)return;
- const total=selected.reduce((sum,x)=>sum+x.price,0);
+ const total=selected.reduce((s,x)=>s+x.price,0);
  const order={
   items:selected,
   total:total,
@@ -194,11 +371,14 @@ function checkout(){
  };
  if(tg && tg.sendData){
   tg.sendData(JSON.stringify(order));
+  closeCart();
  }else{
-  alert("Корзина: "+selected.map(x=>x.name).join(", ")+
-  "\nИтого: "+total+" ₽\n\nДемонстрационный режим. Подключение заказов настроим следующим шагом.");
+  alert("Демонстрационный режим.\n\nЗаказ: "+
+  selected.map(x=>x.name).join(", ")+
+  "\nИтого: "+total+" ₽\n\nПодключение обработки заказов настроим следующим этапом.");
  }
 }
+
 render();
 </script>
 </body>

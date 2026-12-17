@@ -6,215 +6,92 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#130d19">
 <title>WINDBORNE UC</title>
-
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 <style>
 *{box-sizing:border-box}
 body{
-  margin:0;
-  background:#130d19;
-  color:#fff;
-  font-family:Arial,sans-serif;
-  padding-bottom:110px;
+  margin:0;background:#130d19;color:#fff;
+  font-family:Arial,sans-serif;padding-bottom:110px;
 }
-header{
-  padding:24px 18px 12px;
-  text-align:center;
-}
-.logo{
-  font-size:27px;
-  font-weight:900;
-  letter-spacing:3px;
-  color:#d9a8ff;
-}
+header{padding:24px 18px 12px;text-align:center}
+.logo{font-size:27px;font-weight:900;letter-spacing:3px;color:#d9a8ff}
 .subtitle{color:#a99bb3;margin-top:7px;font-size:13px}
 .tabs{
-  display:flex;
-  gap:10px;
-  overflow-x:auto;
-  padding:15px;
+  display:flex;gap:10px;overflow-x:auto;padding:15px;
   scrollbar-width:none;
 }
 .tabs button{
-  flex-shrink:0;
-  border:1px solid #51445d;
-  background:#251d2d;
-  color:#d8cbdc;
-  border-radius:20px;
-  padding:13px 18px;
-  font-size:15px;
+  flex-shrink:0;border:1px solid #51445d;
+  background:#251d2d;color:#d8cbdc;border-radius:20px;
+  padding:13px 18px;font-size:15px;
 }
-.tabs button.active{
-  background:#8135a9;
-  color:white;
-  border-color:#c77bea;
-}
+.tabs button.active{background:#8135a9;color:white;border-color:#c77bea}
 .search{
-  display:block;
-  width:calc(100% - 36px);
-  margin:10px 18px 25px;
-  padding:18px;
-  border-radius:20px;
-  border:1px solid #51445d;
-  background:#251d2d;
-  color:white;
-  font-size:16px;
-  outline:none;
+  display:block;width:calc(100% - 36px);margin:10px 18px 25px;
+  padding:18px;border-radius:20px;border:1px solid #51445d;
+  background:#251d2d;color:white;font-size:16px;outline:none;
 }
 .search::placeholder{color:#93879a}
-h2{
-  font-size:25px;
-  font-weight:600;
-  margin:30px 18px 18px;
-}
+h2{font-size:25px;font-weight:600;margin:30px 18px 18px}
 .products{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:14px;
-  padding:0 14px;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;padding:0 14px;
 }
 .product{
   background:linear-gradient(145deg,#292032,#1c1722);
-  border:1px solid #51445d;
-  border-radius:25px;
-  padding:12px;
-  overflow:hidden;
+  border:1px solid #51445d;border-radius:25px;padding:12px;overflow:hidden;
 }
 .picture{
-  height:155px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
+  height:155px;display:flex;justify-content:center;align-items:center;
   background:radial-gradient(circle,#55336d,#211829 70%);
-  border-radius:17px;
-  margin-bottom:13px;
+  border-radius:17px;margin-bottom:13px;
 }
-.diamond{
-  width:125px;
-  height:125px;
-  filter:drop-shadow(0 0 15px #bd64e8);
-}
-.product-name{
-  font-size:18px;
-  min-height:43px;
-  display:flex;
-  align-items:center;
-}
-.price{
-  font-size:24px;
-  font-weight:bold;
-  color:#dda5fa;
-  margin:13px 0 20px;
-}
-.add{
-  width:100%;
-  border:0;
-  border-radius:17px;
-  padding:17px 5px;
-  color:white;
-  font-size:17px;
-  font-weight:bold;
+.diamond{width:125px;height:125px;filter:drop-shadow(0 0 15px #bd64e8)}
+.product-name{font-size:18px;min-height:43px;display:flex;align-items:center}
+.price{font-size:24px;font-weight:bold;color:#dda5fa;margin:13px 0 20px}
+.add,.checkout{
+  width:100%;border:0;border-radius:17px;padding:17px 5px;
+  color:white;font-size:17px;font-weight:bold;
   background:linear-gradient(110deg,#b14bc8,#7930a5);
 }
 .add:active{transform:scale(.97)}
-.empty{
-  grid-column:1/-1;
-  text-align:center;
-  padding:35px 10px;
-  color:#b9aabd;
-}
+.add:disabled,.checkout:disabled{opacity:.55}
+.empty{grid-column:1/-1;text-align:center;padding:35px 10px;color:#b9aabd}
 .bottom{
-  position:fixed;
-  bottom:0;
-  left:0;
-  width:100%;
-  display:flex;
-  justify-content:space-around;
-  background:#292130;
-  border:1px solid #66536f;
-  border-radius:28px 28px 0 0;
-  padding:15px 3px 20px;
-  z-index:5;
+  position:fixed;bottom:0;left:0;width:100%;display:flex;
+  justify-content:space-around;background:#292130;
+  border:1px solid #66536f;border-radius:28px 28px 0 0;
+  padding:15px 3px 20px;z-index:5;
 }
 .bottom button{
-  background:none;
-  border:0;
-  color:#cbbdd2;
-  font-size:13px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:5px;
+  background:none;border:0;color:#cbbdd2;font-size:13px;
+  display:flex;flex-direction:column;align-items:center;gap:5px;
 }
 .bottom span{font-size:23px}
-.cart-count{
-  color:#e4aaff;
-  font-weight:bold;
-}
+.cart-count{color:#e4aaff;font-weight:bold}
 .overlay{
-  position:fixed;
-  inset:0;
-  background:#000b;
-  z-index:10;
-  display:none;
+  position:fixed;inset:0;background:#000b;z-index:10;display:none;
 }
 .overlay.show{display:block}
 .cart-panel{
-  position:absolute;
-  bottom:0;
-  left:0;
-  width:100%;
-  max-height:85vh;
-  overflow-y:auto;
-  background:#251d2d;
-  border:1px solid #9364a3;
-  border-radius:28px 28px 0 0;
-  padding:25px 20px 35px;
+  position:absolute;bottom:0;left:0;width:100%;max-height:85vh;
+  overflow-y:auto;background:#251d2d;border:1px solid #9364a3;
+  border-radius:28px 28px 0 0;padding:25px 20px 35px;
 }
 .cart-title{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  font-size:25px;
-  font-weight:bold;
-  margin-bottom:25px;
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:25px;font-weight:bold;margin-bottom:25px;
 }
-.close{
-  background:none;
-  border:0;
-  color:white;
-  font-size:28px;
-}
+.close{background:none;border:0;color:white;font-size:28px}
 .cart-row{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:15px 0;
-  border-bottom:1px solid #51445d;
-  font-size:16px;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:15px 0;border-bottom:1px solid #51445d;font-size:16px;
 }
-.remove{
-  background:none;
-  border:0;
-  color:#ff91bd;
-  font-size:23px;
-}
-.total{
-  font-size:25px;
-  font-weight:bold;
-  margin:25px 0;
-}
-.checkout{
-  width:100%;
-  padding:20px 10px;
-  border:0;
-  border-radius:18px;
-  background:linear-gradient(110deg,#b14bc8,#7930a5);
-  color:white;
-  font-size:19px;
-  font-weight:bold;
-}
+.remove{background:none;border:0;color:#ff91bd;font-size:23px}
+.total{font-size:25px;font-weight:bold;margin:25px 0}
+.checkout{padding:20px 10px;font-size:19px}
+.note{font-size:13px;color:#b9aabd;line-height:1.5;margin-top:15px}
 </style>
 </head>
 
@@ -232,12 +109,8 @@ h2{
   <button onclick="show('subs',this)">👑 Подписки</button>
 </nav>
 
-<input
-  class="search"
-  id="search"
-  placeholder="⌕  Поиск товаров..."
-  oninput="render()"
->
+<input class="search" id="search"
+  placeholder="⌕  Поиск товаров..." oninput="render()">
 
 <h2 id="heading">Пополнение UC</h2>
 <div class="products" id="products"></div>
@@ -259,20 +132,22 @@ h2{
       <span>🛒 Твоя корзина</span>
       <button class="close" onclick="closeCart()">×</button>
     </div>
-
     <div id="cartItems"></div>
-
-    <div class="total">
-      Итого: <span id="total">0</span> ₽
-    </div>
-
-    <button class="checkout" onclick="checkout()">
+    <div class="total">Итого: <span id="total">0</span> ₽</div>
+    <button class="checkout" id="checkoutButton" onclick="checkout()">
       ОФОРМИТЬ ЗАКАЗ
     </button>
+    <div class="note">
+      После отправки заказа продавец свяжется с вами для подтверждения.
+      Оплата на сайте пока не принимается.
+    </div>
   </div>
 </div>
 
 <script>
+const WORKER_URL =
+  "https://windborne-orders.sinclixsamp.workers.dev/order";
+
 const productsData = [
   {name:"60 UC",price:83,cat:"uc"},
   {name:"120 UC",price:169,cat:"uc"},
@@ -309,6 +184,7 @@ const headings = {
 
 let currentCategory="uc";
 let selected=[];
+let sending=false;
 
 function diamond(){
   return `
@@ -324,28 +200,19 @@ function diamond(){
 
 function show(category,button){
   currentCategory=category;
-
   document.querySelectorAll(".tabs button")
     .forEach(b=>b.classList.remove("active"));
-
   if(button) button.classList.add("active");
-
-  document.getElementById("heading").textContent=
-    headings[category];
-
+  document.getElementById("heading").textContent=headings[category];
   document.getElementById("search").value="";
   render();
 }
 
 function render(){
-  const query=document.getElementById("search")
-    .value.toLowerCase().trim();
-
+  const query=document.getElementById("search").value.toLowerCase().trim();
   const list=productsData.filter(p=>
-    p.cat===currentCategory &&
-    p.name.toLowerCase().includes(query)
+    p.cat===currentCategory && p.name.toLowerCase().includes(query)
   );
-
   const box=document.getElementById("products");
   box.innerHTML="";
 
@@ -358,19 +225,28 @@ function render(){
     const card=document.createElement("div");
     card.className="product";
 
-    card.innerHTML=`
-      <div class="picture">${diamond()}</div>
-      <div class="product-name">${product.name}</div>
-      <div class="price">${product.price.toLocaleString("ru-RU")} ₽</div>
-      <button class="add">+ Добавить</button>
-    `;
+    const picture=document.createElement("div");
+    picture.className="picture";
+    picture.innerHTML=diamond();
 
-    card.querySelector("button").onclick=()=>{
-      selected.push(product);
+    const name=document.createElement("div");
+    name.className="product-name";
+    name.textContent=product.name;
+
+    const price=document.createElement("div");
+    price.className="price";
+    price.textContent=product.price.toLocaleString("ru-RU")+" ₽";
+
+    const add=document.createElement("button");
+    add.className="add";
+    add.textContent="+ Добавить";
+    add.onclick=()=>{
+      selected.push({...product});
       updateCart();
       drawCart();
     };
 
+    card.append(picture,name,price,add);
     box.appendChild(card);
   });
 }
@@ -378,8 +254,7 @@ function render(){
 function updateCart(){
   document.getElementById("count").textContent=selected.length;
   document.getElementById("total").textContent=
-    selected.reduce((sum,item)=>sum+item.price,0)
-      .toLocaleString("ru-RU");
+    selected.reduce((sum,item)=>sum+item.price,0).toLocaleString("ru-RU");
 }
 
 function drawCart(){
@@ -397,7 +272,6 @@ function drawCart(){
     const remove=document.createElement("button");
     remove.className="remove";
     remove.textContent="×";
-
     remove.onclick=()=>{
       selected.splice(index,1);
       updateCart();
@@ -424,14 +298,15 @@ function outsideClose(event){
   if(event.target.id==="cartPanel") closeCart();
 }
 
-function checkout(){
+async function checkout(){
+  if(sending) return;
+
   if(!selected.length){
     alert("Корзина пуста!");
     return;
   }
 
   const uid=prompt("Введите ваш игровой UID PUBG Mobile:");
-
   if(uid===null) return;
 
   if(!uid.trim()){
@@ -439,32 +314,52 @@ function checkout(){
     return;
   }
 
-  const total=selected.reduce((sum,item)=>sum+item.price,0);
+  const orderItems=selected.map(item=>({
+    name:item.name,
+    price:item.price
+  }));
+
+  const total=orderItems.reduce((sum,item)=>sum+item.price,0);
 
   const order={
     uid:uid.trim(),
-    items:selected.map(item=>({
-      name:item.name,
-      price:item.price
-    })),
-    total:total,
-    date:new Date().toISOString()
+    items:orderItems,
+    total:total
   };
 
-  const tg=window.Telegram && window.Telegram.WebApp;
+  const button=document.getElementById("checkoutButton");
+  sending=true;
+  button.disabled=true;
+  button.textContent="ОТПРАВЛЯЕМ...";
 
-  if(tg && tg.initData && tg.sendData){
-    tg.sendData(JSON.stringify(order));
-    alert("Заказ отправлен приложению Telegram!");
+  try{
+    const response=await fetch(WORKER_URL,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(order)
+    });
+
+    const result=await response.json();
+
+    if(!response.ok || !result.ok){
+      throw new Error(result.error || "Ошибка отправки заказа");
+    }
+
+    alert("✅ Заказ отправлен продавцу в Telegram!");
+    selected=[];
+    drawCart();
     closeCart();
-  }else{
+
+  }catch(error){
     alert(
-      "ДЕМОНСТРАЦИЯ ОФОРМЛЕНИЯ\n\n"+
-      "UID: "+order.uid+"\n"+
-      "Товары: "+order.items.map(x=>x.name).join(", ")+
-      "\nИтого: "+total+" ₽\n\n"+
-      "Чтобы заказ поступил продавцу, магазин нужно подключить к Telegram-боту."
+      "Не удалось отправить заказ.\n\n"+
+      "Проверьте интернет и попробуйте ещё раз.\n"+
+      "Если ошибка повторяется, сообщите продавцу."
     );
+  }finally{
+    sending=false;
+    button.disabled=false;
+    button.textContent="ОФОРМИТЬ ЗАКАЗ";
   }
 }
 
@@ -473,3 +368,4 @@ render();
 
 </body>
 </html>
+

@@ -1,371 +1,88 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#130d19">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#08090b">
 <title>WINDBORNE UC</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-
 <style>
+:root{--bg:#090a0c;--panel:#17191d;--panel2:#202226;--line:#393b3e;--gold:#e5c783;--gold2:#b99450;--muted:#a9a9a9}
 *{box-sizing:border-box}
-body{
-  margin:0;background:#130d19;color:#fff;
-  font-family:Arial,sans-serif;padding-bottom:110px;
-}
-header{padding:24px 18px 12px;text-align:center}
-.logo{font-size:27px;font-weight:900;letter-spacing:3px;color:#d9a8ff}
-.subtitle{color:#a99bb3;margin-top:7px;font-size:13px}
-.tabs{
-  display:flex;gap:10px;overflow-x:auto;padding:15px;
-  scrollbar-width:none;
-}
-.tabs button{
-  flex-shrink:0;border:1px solid #51445d;
-  background:#251d2d;color:#d8cbdc;border-radius:20px;
-  padding:13px 18px;font-size:15px;
-}
-.tabs button.active{background:#8135a9;color:white;border-color:#c77bea}
-.search{
-  display:block;width:calc(100% - 36px);margin:10px 18px 25px;
-  padding:18px;border-radius:20px;border:1px solid #51445d;
-  background:#251d2d;color:white;font-size:16px;outline:none;
-}
-.search::placeholder{color:#93879a}
-h2{font-size:25px;font-weight:600;margin:30px 18px 18px}
-.products{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:14px;padding:0 14px;
-}
-.product{
-  background:linear-gradient(145deg,#292032,#1c1722);
-  border:1px solid #51445d;border-radius:25px;padding:12px;overflow:hidden;
-}
-.picture{
-  height:155px;display:flex;justify-content:center;align-items:center;
-  background:radial-gradient(circle,#55336d,#211829 70%);
-  border-radius:17px;margin-bottom:13px;
-}
-.diamond{width:125px;height:125px;filter:drop-shadow(0 0 15px #bd64e8)}
-.product-name{font-size:18px;min-height:43px;display:flex;align-items:center}
-.price{font-size:24px;font-weight:bold;color:#dda5fa;margin:13px 0 20px}
-.add,.checkout{
-  width:100%;border:0;border-radius:17px;padding:17px 5px;
-  color:white;font-size:17px;font-weight:bold;
-  background:linear-gradient(110deg,#b14bc8,#7930a5);
-}
-.add:active{transform:scale(.97)}
-.add:disabled,.checkout:disabled{opacity:.55}
-.empty{grid-column:1/-1;text-align:center;padding:35px 10px;color:#b9aabd}
-.bottom{
-  position:fixed;bottom:0;left:0;width:100%;display:flex;
-  justify-content:space-around;background:#292130;
-  border:1px solid #66536f;border-radius:28px 28px 0 0;
-  padding:15px 3px 20px;z-index:5;
-}
-.bottom button{
-  background:none;border:0;color:#cbbdd2;font-size:13px;
-  display:flex;flex-direction:column;align-items:center;gap:5px;
-}
-.bottom span{font-size:23px}
-.cart-count{color:#e4aaff;font-weight:bold}
-.overlay{
-  position:fixed;inset:0;background:#000b;z-index:10;display:none;
-}
-.overlay.show{display:block}
-.cart-panel{
-  position:absolute;bottom:0;left:0;width:100%;max-height:85vh;
-  overflow-y:auto;background:#251d2d;border:1px solid #9364a3;
-  border-radius:28px 28px 0 0;padding:25px 20px 35px;
-}
-.cart-title{
-  display:flex;justify-content:space-between;align-items:center;
-  font-size:25px;font-weight:bold;margin-bottom:25px;
-}
-.close{background:none;border:0;color:white;font-size:28px}
-.cart-row{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:15px 0;border-bottom:1px solid #51445d;font-size:16px;
-}
-.remove{background:none;border:0;color:#ff91bd;font-size:23px}
-.total{font-size:25px;font-weight:bold;margin:25px 0}
-.checkout{padding:20px 10px;font-size:19px}
-.note{font-size:13px;color:#b9aabd;line-height:1.5;margin-top:15px}
+body{margin:0;background:radial-gradient(ellipse at 50% 20%,#262626 0,#111214 42%,#08090b 100%);color:#fff;font-family:Arial,sans-serif;padding-bottom:104px;min-height:100vh}
+header{padding:21px 16px 8px;text-align:center;background:#08090b}
+.logo{font-size:26px;font-weight:900;letter-spacing:1.5px;color:#fff}
+.subtitle{color:#bca878;margin-top:5px;font-size:11px;letter-spacing:3px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:13px 12px 9px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex-shrink:0;border:1px solid #45413a;background:#1a1b1e;color:#dedede;border-radius:12px;padding:11px 14px;font-size:13px}
+.tabs button.active{background:linear-gradient(135deg,#d9bd7d,#9d793c);color:#15120c;border-color:#f0d99f;font-weight:800}
+.search{display:block;width:calc(100% - 28px);margin:9px 14px 19px;padding:14px 16px;border-radius:13px;border:1px solid #4a4b4d;background:#1c1e21;color:white;font-size:15px;outline:none}
+.search::placeholder{color:#999}
+h2{font-size:21px;font-weight:700;margin:17px 14px 14px;color:#f3e5c5}
+.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:0 10px}
+.product{background:linear-gradient(145deg,#242528,#111214 80%);border:1px solid #414144;border-radius:16px;padding:8px 7px 9px;overflow:hidden;box-shadow:0 7px 18px #0007;min-width:0}
+.picture{height:92px;display:flex;justify-content:center;align-items:center;background:radial-gradient(circle,#51432b 0,#24211b 52%,#111214 78%);border-radius:11px;margin-bottom:8px}
+.diamond{width:82px;height:82px;filter:drop-shadow(0 0 8px #d5b66b)}
+.product-name{font-size:13px;min-height:31px;display:flex;align-items:center;line-height:1.15;font-weight:700;overflow-wrap:anywhere}
+.price{font-size:14px;font-weight:900;color:#f0d69a;margin:7px 0 9px;white-space:nowrap}
+.add,.checkout{width:100%;border:0;border-radius:10px;padding:11px 3px;color:#fff;font-size:13px;font-weight:800;background:linear-gradient(135deg,#5b5d60,#393b3e);box-shadow:inset 0 1px #ffffff18}
+.add:active{transform:scale(.97)}.add:disabled,.checkout:disabled{opacity:.55}
+.empty{grid-column:1/-1;text-align:center;padding:35px 10px;color:#b9b9b9}
+.bottom{position:fixed;bottom:0;left:0;width:100%;display:flex;justify-content:space-around;background:#191a1d;border:1px solid #48494b;border-radius:22px 22px 0 0;padding:11px 2px max(16px,env(safe-area-inset-bottom));z-index:5;box-shadow:0 -8px 25px #0009}
+.bottom button{background:none;border:0;color:#d0d0d0;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.bottom span{font-size:22px}.cart-count{color:var(--gold);font-weight:bold}
+.overlay{position:fixed;inset:0;background:#000b;z-index:10;display:none}.overlay.show{display:block}
+.cart-panel{position:absolute;bottom:0;left:0;width:100%;max-height:85vh;overflow-y:auto;background:#1b1c1f;border:1px solid #8a754d;border-radius:24px 24px 0 0;padding:22px 18px 32px}
+.cart-title{display:flex;justify-content:space-between;align-items:center;font-size:23px;font-weight:bold;margin-bottom:22px;color:#f1dfb8}
+.close{background:none;border:0;color:white;font-size:28px}.cart-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #454545;font-size:15px}.remove{background:none;border:0;color:#e3c27f;font-size:23px}.total{font-size:23px;font-weight:bold;margin:22px 0;color:#f0d69a}.checkout{padding:17px 10px;font-size:17px;background:linear-gradient(135deg,#b99a5c,#806333);color:#100e09}.note{font-size:13px;color:#b8b8b8;line-height:1.5;margin-top:14px}
+@media(min-width:600px){.products{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:0 18px}.picture{height:130px}.diamond{width:110px;height:110px}.product-name{font-size:16px;min-height:38px}.price{font-size:18px}.add{font-size:15px;padding:13px}}
 </style>
 </head>
-
 <body>
-
-<header>
-  <div class="logo">✦ WINDBORNE ✦</div>
-  <div class="subtitle">PUBG MOBILE STORE</div>
-</header>
-
+<header><div class="logo">✦ WINDBORNE UC ✦</div><div class="subtitle">PUBG MOBILE STORE</div></header>
 <nav class="tabs">
-  <button class="active" onclick="show('uc',this)">💎 UC</button>
-  <button onclick="show('pp',this)">🐓 Популярность</button>
-  <button onclick="show('skins',this)">🚘 Скины</button>
-  <button onclick="show('subs',this)">👑 Подписки</button>
+<button class="active" onclick="show('uc',this)">💎 UC</button>
+<button onclick="show('pp',this)">🐓 Популярность</button>
+<button onclick="show('skins',this)">🚘 Скины</button>
+<button onclick="show('subs',this)">👑 Подписки</button>
 </nav>
-
-<input class="search" id="search"
-  placeholder="⌕  Поиск товаров..." oninput="render()">
-
+<input class="search" id="search" placeholder="⌕  Поиск товаров..." oninput="render()">
 <h2 id="heading">Пополнение UC</h2>
 <div class="products" id="products"></div>
-
 <nav class="bottom">
-  <button onclick="show('uc')"><span>💎</span>UC</button>
-  <button onclick="show('pp')"><span>🐓</span>ПП</button>
-  <button onclick="show('skins')"><span>🚘</span>Скины</button>
-  <button onclick="show('subs')"><span>👑</span>Подписки</button>
-  <button onclick="openCart()">
-    <span>🛒</span>Корзина
-    <small class="cart-count" id="count">0</small>
-  </button>
+<button onclick="show('uc')"><span>💎</span>UC</button>
+<button onclick="show('pp')"><span>🐓</span>ПП</button>
+<button onclick="show('skins')"><span>🚘</span>Скины</button>
+<button onclick="show('subs')"><span>👑</span>Подписки</button>
+<button onclick="openCart()"><span>🛒</span>Корзина<small class="cart-count" id="count">0</small></button>
 </nav>
-
-<div class="overlay" id="cartPanel" onclick="outsideClose(event)">
-  <div class="cart-panel">
-    <div class="cart-title">
-      <span>🛒 Твоя корзина</span>
-      <button class="close" onclick="closeCart()">×</button>
-    </div>
-    <div id="cartItems"></div>
-    <div class="total">Итого: <span id="total">0</span> ₽</div>
-    <button class="checkout" id="checkoutButton" onclick="checkout()">
-      ОФОРМИТЬ ЗАКАЗ
-    </button>
-    <div class="note">
-      После отправки заказа продавец свяжется с вами для подтверждения.
-      Оплата на сайте пока не принимается.
-    </div>
-  </div>
-</div>
-
+<div class="overlay" id="cartPanel" onclick="outsideClose(event)"><div class="cart-panel">
+<div class="cart-title"><span>🛒 Твоя корзина</span><button class="close" onclick="closeCart()">×</button></div>
+<div id="cartItems"></div><div class="total">Итого: <span id="total">0</span> ₽</div>
+<button class="checkout" id="checkoutButton" onclick="checkout()">ОФОРМИТЬ ЗАКАЗ</button>
+<div class="note">После отправки заказа продавец свяжется с вами для подтверждения. Оплата на сайте пока не принимается.</div>
+</div></div>
 <script>
-const WORKER_URL =
-  "https://windborne-orders.sinclixsamp.workers.dev/order";
-
-const productsData = [
-  {name:"60 UC",price:999,cat:"uc"},
-  {name:"120 UC",price:999,cat:"uc"},
-  {name:"180 UC",price:999,cat:"uc"},
-  {name:"240 UC",price:999,cat:"uc"},
-  {name:"325 UC",price:999,cat:"uc"},
-  {name:"385 UC",price:999,cat:"uc"},
-  {name:"660 UC",price:999,cat:"uc"},
-  {name:"1800 UC",price:9999,cat:"uc"},
-  {name:"3850 UC",price:9999,cat:"uc"},
-
-  {name:"Популярность 100",price:100,cat:"pp"},
-  {name:"Популярность x2",price:200,cat:"pp"},
-  {name:"Билеты популярности",price:300,cat:"pp"},
-
-  {name:"Костюм Мира",price:3900,cat:"skins"},
-  {name:"Dacia Зимородок",price:11500,cat:"skins"},
-  {name:"Dacia Золотое мерцание",price:39500,cat:"skins"},
-  {name:"УАЗ Снежный кварц",price:11500,cat:"skins"},
-  {name:"УАЗ Призма",price:39500,cat:"skins"},
-  {name:"Mirado Тёмная зелень",price:11500,cat:"skins"},
-
-  {name:"Prime 1 месяц",price:110,cat:"subs"},
-  {name:"Prime 6 месяцев",price:600,cat:"subs"},
-  {name:"Prime 12 месяцев",price:1200,cat:"subs"}
+const WORKER_URL="https://windborne-orders.sinclixsamp.workers.dev/order";
+const productsData=[
+{name:"60 UC",price:999,cat:"uc"},{name:"120 UC",price:999,cat:"uc"},{name:"180 UC",price:999,cat:"uc"},{name:"240 UC",price:999,cat:"uc"},{name:"325 UC",price:999,cat:"uc"},{name:"385 UC",price:999,cat:"uc"},{name:"660 UC",price:999,cat:"uc"},{name:"1800 UC",price:9999,cat:"uc"},{name:"3850 UC",price:9999,cat:"uc"},
+{name:"Популярность 100",price:100,cat:"pp"},{name:"Популярность x2",price:200,cat:"pp"},{name:"Билеты популярности",price:300,cat:"pp"},
+{name:"Костюм Мира",price:3900,cat:"skins"},{name:"Dacia Зимородок",price:11500,cat:"skins"},{name:"Dacia Золотое мерцание",price:39500,cat:"skins"},{name:"УАЗ Снежный кварц",price:11500,cat:"skins"},{name:"УАЗ Призма",price:39500,cat:"skins"},{name:"Mirado Тёмная зелень",price:11500,cat:"skins"},
+{name:"Prime 1 месяц",price:110,cat:"subs"},{name:"Prime 6 месяцев",price:600,cat:"subs"},{name:"Prime 12 месяцев",price:1200,cat:"subs"}
 ];
-
-const headings = {
-  uc:"Пополнение UC",
-  pp:"Популярность",
-  skins:"Скины и транспорт",
-  subs:"Подписки"
-};
-
-let currentCategory="uc";
-let selected=[];
-let sending=false;
-
-function diamond(){
-  return `
-  <svg class="diamond" viewBox="0 0 150 150">
-    <polygon points="75,8 142,62 113,137 37,137 8,62"
-      fill="#a43bd1" stroke="#f0c7ff" stroke-width="5"/>
-    <path d="M75 8 L50 62 L75 137 L100 62 Z"
-      fill="none" stroke="#f0c7ff" stroke-width="4"/>
-    <path d="M8 62 L142 62 M50 62 L37 137 M100 62 L113 137"
-      fill="none" stroke="#e9b5ff" stroke-width="4"/>
-  </svg>`;
-}
-
-function show(category,button){
-  currentCategory=category;
-  document.querySelectorAll(".tabs button")
-    .forEach(b=>b.classList.remove("active"));
-  if(button) button.classList.add("active");
-  document.getElementById("heading").textContent=headings[category];
-  document.getElementById("search").value="";
-  render();
-}
-
-function render(){
-  const query=document.getElementById("search").value.toLowerCase().trim();
-  const list=productsData.filter(p=>
-    p.cat===currentCategory && p.name.toLowerCase().includes(query)
-  );
-  const box=document.getElementById("products");
-  box.innerHTML="";
-
-  if(!list.length){
-    box.innerHTML='<div class="empty">Товары не найдены</div>';
-    return;
-  }
-
-  list.forEach(product=>{
-    const card=document.createElement("div");
-    card.className="product";
-
-    const picture=document.createElement("div");
-    picture.className="picture";
-    picture.innerHTML=diamond();
-
-    const name=document.createElement("div");
-    name.className="product-name";
-    name.textContent=product.name;
-
-    const price=document.createElement("div");
-    price.className="price";
-    price.textContent=product.price.toLocaleString("ru-RU")+" ₽";
-
-    const add=document.createElement("button");
-    add.className="add";
-    add.textContent="+ Добавить";
-    add.onclick=()=>{
-      selected.push({...product});
-      updateCart();
-      drawCart();
-    };
-
-    card.append(picture,name,price,add);
-    box.appendChild(card);
-  });
-}
-
-function updateCart(){
-  document.getElementById("count").textContent=selected.length;
-  document.getElementById("total").textContent=
-    selected.reduce((sum,item)=>sum+item.price,0).toLocaleString("ru-RU");
-}
-
-function drawCart(){
-  const box=document.getElementById("cartItems");
-  box.innerHTML="";
-
-  selected.forEach((item,index)=>{
-    const row=document.createElement("div");
-    row.className="cart-row";
-
-    const name=document.createElement("span");
-    name.textContent=item.name+" · "+
-      item.price.toLocaleString("ru-RU")+" ₽";
-
-    const remove=document.createElement("button");
-    remove.className="remove";
-    remove.textContent="×";
-    remove.onclick=()=>{
-      selected.splice(index,1);
-      updateCart();
-      drawCart();
-    };
-
-    row.append(name,remove);
-    box.appendChild(row);
-  });
-
-  updateCart();
-}
-
-function openCart(){
-  drawCart();
-  document.getElementById("cartPanel").classList.add("show");
-}
-
-function closeCart(){
-  document.getElementById("cartPanel").classList.remove("show");
-}
-
-function outsideClose(event){
-  if(event.target.id==="cartPanel") closeCart();
-}
-
-async function checkout(){
-  if(sending) return;
-
-  if(!selected.length){
-    alert("Корзина пуста!");
-    return;
-  }
-
-  const uid=prompt("Введите ваш игровой UID PUBG Mobile:");
-  if(uid===null) return;
-
-  if(!uid.trim()){
-    alert("Введите UID!");
-    return;
-  }
-
-  const orderItems=selected.map(item=>({
-    name:item.name,
-    price:item.price
-  }));
-
-  const total=orderItems.reduce((sum,item)=>sum+item.price,0);
-
-  const order={
-    uid:uid.trim(),
-    items:orderItems,
-    total:total
-  };
-
-  const button=document.getElementById("checkoutButton");
-  sending=true;
-  button.disabled=true;
-  button.textContent="ОТПРАВЛЯЕМ...";
-
-  try{
-    const response=await fetch(WORKER_URL,{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify(order)
-    });
-
-    const result=await response.json();
-
-    if(!response.ok || !result.ok){
-      throw new Error(result.error || "Ошибка отправки заказа");
-    }
-
-    alert("✅ Заказ отправлен продавцу в Telegram!");
-    selected=[];
-    drawCart();
-    closeCart();
-
-  }catch(error){
-    alert(
-      "Не удалось отправить заказ.\n\n"+
-      "Проверьте интернет и попробуйте ещё раз.\n"+
-      "Если ошибка повторяется, сообщите продавцу."
-    );
-  }finally{
-    sending=false;
-    button.disabled=false;
-    button.textContent="ОФОРМИТЬ ЗАКАЗ";
-  }
-}
-
+const headings={uc:"Пополнение UC",pp:"Популярность",skins:"Скины и транспорт",subs:"Подписки"};
+let currentCategory="uc",selected=[],sending=false;
+function diamond(){return `<svg class="diamond" viewBox="0 0 150 150" aria-hidden="true"><g fill="#c6a45e" stroke="#f1d99c" stroke-width="3"><path d="M22 48h106l-12 66H34z"/><path d="M22 48l19-20h68l19 20" fill="#927443"/><path d="M22 48l53 66 53-66M41 28l34 86 34-86M22 48h106" fill="none" stroke="#f7e5b7" stroke-width="2"/></g><text x="75" y="78" text-anchor="middle" font-size="25" font-weight="900" fill="#17130b" stroke="none">UC</text></svg>`}
+function show(category,button){currentCategory=category;document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));if(button)button.classList.add("active");document.getElementById("heading").textContent=headings[category];document.getElementById("search").value="";render()}
+function render(){const query=document.getElementById("search").value.toLowerCase().trim();const list=productsData.filter(p=>p.cat===currentCategory&&p.name.toLowerCase().includes(query));const box=document.getElementById("products");box.innerHTML="";if(!list.length){box.innerHTML='<div class="empty">Товары не найдены</div>';return}list.forEach(product=>{const card=document.createElement("div");card.className="product";const picture=document.createElement("div");picture.className="picture";picture.innerHTML=diamond();const name=document.createElement("div");name.className="product-name";name.textContent=product.name;const price=document.createElement("div");price.className="price";price.textContent=product.price.toLocaleString("ru-RU")+" ₽";const add=document.createElement("button");add.className="add";add.textContent="Выбрать";add.onclick=()=>{selected.push({...product});updateCart();drawCart()};card.append(picture,name,price,add);box.appendChild(card)})}
+function updateCart(){document.getElementById("count").textContent=selected.length;document.getElementById("total").textContent=selected.reduce((sum,item)=>sum+item.price,0).toLocaleString("ru-RU")}
+function drawCart(){const box=document.getElementById("cartItems");box.innerHTML="";selected.forEach((item,index)=>{const row=document.createElement("div");row.className="cart-row";const name=document.createElement("span");name.textContent=item.name+" · "+item.price.toLocaleString("ru-RU")+" ₽";const remove=document.createElement("button");remove.className="remove";remove.textContent="×";remove.onclick=()=>{selected.splice(index,1);updateCart();drawCart()};row.append(name,remove);box.appendChild(row)});updateCart()}
+function openCart(){drawCart();document.getElementById("cartPanel").classList.add("show")}
+function closeCart(){document.getElementById("cartPanel").classList.remove("show")}
+function outsideClose(event){if(event.target.id==="cartPanel")closeCart()}
+async function checkout(){if(sending)return;if(!selected.length){alert("Корзина пуста!");return}const uid=prompt("Введите ваш игровой UID PUBG Mobile:");if(uid===null)return;if(!uid.trim()){alert("Введите UID!");return}const orderItems=selected.map(item=>({name:item.name,price:item.price}));const total=orderItems.reduce((sum,item)=>sum+item.price,0);const order={uid:uid.trim(),items:orderItems,total};const button=document.getElementById("checkoutButton");sending=true;button.disabled=true;button.textContent="ОТПРАВЛЯЕМ...";try{const response=await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(order)});const result=await response.json();if(!response.ok||!result.ok)throw new Error(result.error||"Ошибка отправки заказа");alert("✅ Заказ отправлен продавцу в Telegram!");selected=[];drawCart();closeCart()}catch(error){alert("Не удалось отправить заказ.\n\nПроверьте интернет и попробуйте ещё раз.\nЕсли ошибка повторяется, сообщите продавцу.")}finally{sending=false;button.disabled=false;button.textContent="ОФОРМИТЬ ЗАКАЗ"}}
 render();
 </script>
-
 </body>
 </html>
-
